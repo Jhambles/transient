@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rooms</title>
+</head>
+<body>
+
+<h1>Rooms List</h1>
+
+<a href="/rooms/new">Add Room</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Room Number</th>
+        <th>Rate</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="room : ${list}">
+        <td th:text="${room.id}"></td>
+        <td th:text="${room.roomNumber}"></td>
+        <td th:text="${room.roomRate}"></td>
+        <td>
+            <a th:href="@{'/rooms/delete/' + ${room.id}}">Delete</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
